@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 五子棋</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Gomoku · Human vs AI</p>
+          <h1 id="title">AI 五子棋</h1>
+          <p class="subtitle">15×15 棋盘，黑棋先手。AI 会识别冲四、活三、连五等棋形，并用极小化极大搜索做攻防决策。</p>
+        </div>
+        <div class="score-card" aria-label="比分">
+          <div><span id="humanScore">0</span><small>玩家胜</small></div>
+          <div><span id="aiScore">0</span><small>AI 胜</small></div>
+          <div><span id="drawScore">0</span><small>平局</small></div>
+        </div>
+      </section>
+
+      <section class="game-shell">
+        <aside class="panel" aria-label="游戏控制面板">
+          <div class="status-card">
+            <div class="status-top">
+              <span id="turnBadge" class="turn-badge black">黑棋</span>
+              <span id="thinking" class="thinking" hidden>AI 思考中…</span>
+            </div>
+            <h2 id="statusText">轮到你落子</h2>
+            <p id="hintText">点击棋盘任意空位开始。</p>
+          </div>
+
+          <label class="field">
+            <span>AI 难度</span>
+            <select id="difficulty">
+              <option value="easy">休闲</option>
+              <option value="medium" selected>标准</option>
+              <option value="hard">困难</option>
+            </select>
+          </label>
+
+          <div class="actions">
+            <button id="newGameBtn" type="button">重新开始</button>
+            <button id="undoBtn" type="button" class="secondary">悔棋</button>
+          </div>
+
+          <div class="rules">
+            <h3>规则</h3>
+            <ul>
+              <li>玩家执黑，AI 执白，黑棋先手。</li>
+              <li>横、竖或斜向率先连成 5 子获胜。</li>
+              <li>本版本不启用禁手规则。</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="board-wrap" aria-label="五子棋棋盘区域">
+          <div id="board" class="board" role="grid" aria-label="15 乘 15 五子棋棋盘"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
